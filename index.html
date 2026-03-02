@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stamp App - Simple</title>
+
+    <!-- PWA設定 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#111111">
+
+    <!-- iOS向け設定 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="スタンプ合成">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- JSZipライブラリ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- キャンバスエリア -->
+        <div id="canvas-container">
+            <canvas id="main-canvas"></canvas>
+            <div id="hint-text">Choose photos to start ♪</div>
+            <div id="photo-indicator" class="hidden">1 / 1</div>
+            <div id="nav-arrow-left" class="nav-arrow hidden">‹</div>
+            <div id="nav-arrow-right" class="nav-arrow hidden">›</div>
+        </div>
+
+        <!-- 下部操作メニュー -->
+        <nav id="bottom-menu">
+            <label class="menu-btn primary">
+                📸 写真をえらぶ
+                <input type="file" id="bg-input" accept="image/*" multiple hidden>
+            </label>
+            <label class="menu-btn secondary">
+                ✨ スタンプを変更
+                <input type="file" id="stamp-input" accept="image/*" hidden>
+            </label>
+            <button id="download-btn" class="menu-btn accent">SAVE</button>
+        </nav>
+        <div id="status-overlay" class="hidden">
+            <div class="status-content">
+                <span id="status-text">Processing...</span>
+            </div>
+        </div>
+
+        <div id="version-tag">ver 3.11.0</div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Service Workerの登録
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.log('Service Worker Failed', err));
+        }
+    </script>
+</body>
+
+</html>

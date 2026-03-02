@@ -1,0 +1,291 @@
+:root {
+    --primary-color: #2c2c2c;
+    --secondary-color: #444444;
+    --accent-color: #ffffff;
+    --bg-color: #000000;
+    --text-color: #f0f0f0;
+    --btn-radius: 6px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    /* スクロール禁止（PWAライク） */
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* キャンバスエリア */
+#canvas-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+canvas {
+    max-width: 95%;
+    max-height: 90%;
+    background: #1a1a1a;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+#hint-text {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: #aaaaaa;
+}
+
+#photo-indicator {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+#photo-indicator.hidden {
+    opacity: 0;
+}
+
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 24px;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 10;
+}
+
+#nav-arrow-left {
+    left: 10px;
+}
+
+#nav-arrow-right {
+    right: 10px;
+}
+
+.nav-arrow.hidden {
+    opacity: 0;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-5px);
+    }
+
+    60% {
+        transform: translateY(-3px);
+    }
+}
+
+/* 下部操作メニュー */
+#bottom-menu {
+    padding: 20px 15px calc(20px + env(safe-area-inset-bottom));
+    /* iPhoneのセーフエリア対応 */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #111111;
+    border-top: 1px solid #333333;
+}
+
+.menu-btn {
+    border: none;
+    border-radius: var(--btn-radius);
+    padding: 14px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-btn:active {
+    transform: scale(0.95);
+}
+
+.menu-btn.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.menu-btn.secondary {
+    background-color: var(--secondary-color);
+    color: #ccc;
+}
+
+.menu-btn.accent {
+    grid-column: span 2;
+    background-color: #eeeeee;
+    color: black;
+    margin-top: 8px;
+}
+
+/* バージョン表示 */
+#version-tag {
+    position: fixed;
+    right: 15px;
+    top: calc(10px + env(safe-area-inset-top));
+    font-size: 24px;
+    font-weight: bold;
+    color: #666666;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ステータスオーバーレイ */
+#status-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s;
+}
+
+#status-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.status-content {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    text-align: center;
+    width: 80%;
+}
+
+#status-text {
+    font-weight: bold;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* 結果表示オーバーレイ */
+#result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+#result-overlay.hidden {
+    display: none;
+}
+
+.result-content {
+    background: #111;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.result-content h2 {
+    color: white;
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+#result-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    overflow-y: auto;
+    margin: 20px 0;
+    padding: 5px;
+}
+
+#result-grid img {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #444;
+}
+
+#close-result-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    width: 0%;
+    transition: width 0.3s;
+}
